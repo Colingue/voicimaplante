@@ -16,6 +16,7 @@ import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export default function OfferForm({
   plants,
@@ -29,6 +30,9 @@ export default function OfferForm({
   const [state, action, pending] = useActionState(postOffer, undefined);
   const [transactionType, setTransactionType] = useState<string>(
     state?.transactionType || '',
+  );
+  const [deliveryMethods, setDeliveryMethods] = useState<string[]>(
+    state?.deliveryMethod || [],
   );
 
   console.log('state', state);
@@ -153,6 +157,45 @@ export default function OfferForm({
           )}
         </Field>
       )}
+
+      <Field>
+        <FieldLabel>Mode de remise</FieldLabel>
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              id="hand_delivery"
+              name="deliveryMethod"
+              value="hand_delivery"
+              defaultChecked={state?.deliveryMethod?.includes('hand_delivery')}
+              className="h-4 w-4 rounded border-gray-300"
+            />
+            <Label htmlFor="hand_delivery" className="font-normal">
+              En main propre
+            </Label>
+          </div>
+          <div className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              id="shipping"
+              name="deliveryMethod"
+              value="shipping"
+              defaultChecked={state?.deliveryMethod?.includes('shipping')}
+              className="h-4 w-4 rounded border-gray-300"
+            />
+            <Label htmlFor="shipping" className="font-normal">
+              Par envoi
+            </Label>
+          </div>
+        </div>
+        {state?.errors?.deliveryMethod && (
+          <FieldError
+            errors={state?.errors?.deliveryMethod.map((e) => ({
+              message: e,
+            }))}
+          />
+        )}
+      </Field>
 
       <Field>
         <FieldLabel htmlFor="description" className="block text-sm font-medium">

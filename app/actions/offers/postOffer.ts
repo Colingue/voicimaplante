@@ -20,6 +20,7 @@ export async function postOffer(
     offerType: formData.get('offerType'),
     transactionType: formData.get('transactionType'),
     price: formData.get('price'),
+    deliveryMethod: formData.getAll('deliveryMethod'),
   });
 
   if (!validatedFields.success) {
@@ -30,6 +31,7 @@ export async function postOffer(
       offerType: formData.get('offerType') as string,
       transactionType: formData.get('transactionType') as string,
       price: formData.get('price') as string,
+      deliveryMethod: formData.getAll('deliveryMethod') as string[],
       errors: validatedFields.error.flatten().fieldErrors,
     };
   }
@@ -41,6 +43,7 @@ export async function postOffer(
     offer_type: string;
     transaction_type: string;
     price?: number;
+    delivery_method: string[];
     profile_id?: string;
   } = {
     title: validatedFields.data.title,
@@ -48,6 +51,7 @@ export async function postOffer(
     description: validatedFields.data.description,
     offer_type: validatedFields.data.offerType,
     transaction_type: validatedFields.data.transactionType,
+    delivery_method: validatedFields.data.deliveryMethod,
     profile_id: user?.id,
   };
 

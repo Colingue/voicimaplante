@@ -18,6 +18,11 @@ const transactionTypeLabels = {
   exchange: 'Échange',
 };
 
+const deliveryMethodLabels = {
+  hand_delivery: 'En main propre',
+  shipping: 'Par envoi',
+};
+
 export default async function OfferCard({ offer }: { offer: Offer }) {
   const supabase = await createClient();
   const {
@@ -59,6 +64,13 @@ export default async function OfferCard({ offer }: { offer: Offer }) {
             {offer.transaction_type === 'sale' && offer.price && (
               <span className="font-semibold text-lg">{offer.price} €</span>
             )}
+          </div>
+          <div className="flex items-center gap-2 mb-2">
+            {offer.delivery_method?.map((method) => (
+              <Badge key={method} variant="outline">
+                {deliveryMethodLabels[method]}
+              </Badge>
+            ))}
           </div>
           <p>{offer.description}</p>
           <div className="flex gap-2 items-center">

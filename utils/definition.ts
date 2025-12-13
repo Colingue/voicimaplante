@@ -62,12 +62,14 @@ export type OfferFormState =
       offerType?: string;
       transactionType?: string;
       price?: string;
+      deliveryMethod?: string[];
       errors?: {
         plantId?: string[];
         description?: string[];
         offerType?: string[];
         transactionType?: string[];
         price?: string[];
+        deliveryMethod?: string[];
       };
       message?: string;
     }
@@ -89,6 +91,9 @@ export const OfferFormSchema = z
       .nullable()
       .optional()
       .transform((val) => (!val || val === '' ? undefined : val)),
+    deliveryMethod: z.array(z.enum(['hand_delivery', 'shipping'])).min(1, {
+      message: 'Please select at least one delivery method.',
+    }),
   })
   .refine(
     (data) => {
@@ -129,6 +134,7 @@ export interface Offer extends Timestamps {
   offer_type: 'whole_plant' | 'cutting' | 'seeds';
   transaction_type: 'sale' | 'gift' | 'exchange';
   price?: number;
+  delivery_method: ('hand_delivery' | 'shipping')[];
   profiles?: {
     username: string;
   };
