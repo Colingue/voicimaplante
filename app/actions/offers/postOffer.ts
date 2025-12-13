@@ -2,6 +2,7 @@
 
 import { OfferFormSchema, OfferFormState } from '@/utils/definition';
 import { createClient } from '@/utils/supabase/server';
+import { title } from 'process';
 
 export async function postOffer(
   initialState: OfferFormState,
@@ -13,12 +14,14 @@ export async function postOffer(
   } = await supabase.auth.getUser();
 
   const validatedFields = OfferFormSchema.safeParse({
+    title: formData.get('title'),
     plantId: formData.get('plantId'),
     description: formData.get('description'),
   });
 
   if (!validatedFields.success) {
     return {
+      title: formData.get('title') as string,
       plantId: formData.get('plantId') as string,
       description: formData.get('description') as string,
       errors: validatedFields.error.flatten().fieldErrors,
@@ -26,6 +29,7 @@ export async function postOffer(
   }
 
   await supabase.from('offers').insert({
+    title: validatedFields.data.title,
     plant_id: validatedFields.data.plantId,
     description: validatedFields.data.description,
     profile_id: user?.id,

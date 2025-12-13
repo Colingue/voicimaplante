@@ -1,11 +1,4 @@
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Offer } from '@/utils/definition';
 import { createClient } from '@/utils/supabase/server';
@@ -25,16 +18,16 @@ export default async function OfferCard({ offer }: { offer: Offer }) {
 
   return (
     <>
-      <div className="flex gap-4 space-x-4">
-        <div>
+      <div className="">
+        <div className="relative w-full h-48">
           <Image
             src={'/img/monstera.png'}
             alt={offer.plants?.name || 'Plant Image'}
-            width={100}
-            height={100}
-            className="rounded-md"
+            fill={true}
+            className="object-cover"
           />
         </div>
+
         <div className="flex flex-col justify-between">
           <p className="font-semibold text-lg">{offer.plants?.name}</p>
           <p>{offer.description}</p>
@@ -48,7 +41,6 @@ export default async function OfferCard({ offer }: { offer: Offer }) {
           </div>
         </div>
       </div>
-      <Separator className="my-4" />
     </>
   );
 }

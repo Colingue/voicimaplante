@@ -35,7 +35,7 @@ export function SignupForm({
           </p>
         </div>
         <Field>
-          <FieldLabel htmlFor="name">Full Name</FieldLabel>
+          <FieldLabel htmlFor="name">Pseudo</FieldLabel>
           <Input
             id="name"
             name="name"

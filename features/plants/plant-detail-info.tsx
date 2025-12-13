@@ -8,17 +8,15 @@ export default function PlantDetailInfo({
   photoUrl: string;
 }) {
   return (
-    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div className="flex  gap-4">
-        <Image
-          src={photoUrl}
-          alt={name}
-          width={200}
-          height={200}
-          className="rounded-lg"
-        />
-        <h1 className="text-2xl font-bold">{name}</h1>
-      </div>
+    <div className="mx-auto w-fit">
+      <Image
+        src={photoUrl}
+        alt={name}
+        width={200}
+        height={200}
+        className="rounded-lg"
+      />
+      <h1 className="text-2xl text-center font-bold mt-4">{name}</h1>
     </div>
   );
 }

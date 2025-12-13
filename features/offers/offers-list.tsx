@@ -10,7 +10,7 @@ export default function OffersList({ offers }: OffersListProps) {
     <div>
       <h3 className="text-xl font-semibold mb-4">Annonces disponibles</h3>
       {offers.map((offer) => (
-        <OfferCard offer={offer} />
+        <OfferCard offer={offer} key={offer.id} />
       ))}
     </div>
   );

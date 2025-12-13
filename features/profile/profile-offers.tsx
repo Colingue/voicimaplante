@@ -21,6 +21,7 @@ export default async function ProfileOffers() {
         <div>
           {offers.data?.map((offer) => (
             <div key={offer.id} className="mb-2">
+              <p>{offer.title}</p>
               <p className="font-bold">{offer.plants.name}</p>
               {offer.description}
             </div>

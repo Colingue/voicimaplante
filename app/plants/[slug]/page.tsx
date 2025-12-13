@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
 import OffersList from '@/features/offers/offers-list';
 import PlantDetailInfo from '@/features/plants/plant-detail-info';
 import { Plant } from '@/utils/definition';
@@ -40,10 +41,8 @@ export default async function PlantPage({ params }: PlantPageProps) {
 
   return (
     <div className="mt-16">
-      <div className="mb-8">
-        <PlantDetailInfo name={plant.name} photoUrl={'/img/monstera.png'} />
-      </div>
-
+      <PlantDetailInfo name={plant.name} photoUrl={'/img/monstera.png'} />
+      <Separator className="my-4" />
       <OffersList offers={offers || []} />
     </div>
   );

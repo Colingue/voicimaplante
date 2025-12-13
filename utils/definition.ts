@@ -57,6 +57,7 @@ export type LoginFormState =
 export type OfferFormState =
   | {
       plantId?: string;
+      title?: string;
       description?: string;
       errors?: {
         plantId?: string[];
@@ -67,6 +68,7 @@ export type OfferFormState =
   | undefined;
 
 export const OfferFormSchema = z.object({
+  title: z.string().min(1, { error: 'Title is required.' }).trim(),
   plantId: z.string().min(1, { error: 'Please select a plant.' }).trim(),
   description: z.string().trim().optional(),
 });
@@ -87,6 +89,7 @@ export interface Offer extends Timestamps {
   id: string;
   profile_id: string;
   plant_id: string;
+  title: string;
   description?: string;
   profiles?: {
     username: string;

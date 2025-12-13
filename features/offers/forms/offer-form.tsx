@@ -15,6 +15,7 @@ import { postOffer } from '@/app/actions/offers/postOffer';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
+import { Input } from '@/components/ui/input';
 
 export default function OfferForm({
   plants,
@@ -36,6 +37,27 @@ export default function OfferForm({
 
   return (
     <form action={action} className="space-y-4">
+      <Field>
+        <FieldLabel htmlFor="description" className="block text-sm font-medium">
+          Titre de l'annonce
+        </FieldLabel>
+        <Input
+          id="title"
+          type="text"
+          name="title"
+          placeholder="Grande monstera variegata"
+          required
+          defaultValue={state?.title}
+        />
+
+        {state?.errors?.description && (
+          <FieldError
+            errors={state?.errors?.description.map((e) => ({
+              message: e,
+            }))}
+          />
+        )}
+      </Field>
       <Field>
         <FieldLabel htmlFor="plantId">Plante</FieldLabel>
         <Select name="plantId" defaultValue={state?.plantId ?? prefillPlantId}>
