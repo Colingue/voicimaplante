@@ -59,9 +59,11 @@ export type OfferFormState =
       plantId?: string;
       title?: string;
       description?: string;
+      offerType?: string;
       errors?: {
         plantId?: string[];
         description?: string[];
+        offerType?: string[];
       };
       message?: string;
     }
@@ -71,6 +73,9 @@ export const OfferFormSchema = z.object({
   title: z.string().min(1, { error: 'Title is required.' }).trim(),
   plantId: z.string().min(1, { error: 'Please select a plant.' }).trim(),
   description: z.string().trim().optional(),
+  offerType: z.enum(['whole_plant', 'cutting', 'seeds'], {
+    errorMap: () => ({ message: 'Please select an offer type.' }),
+  }),
 });
 
 export interface Timestamps {
@@ -91,6 +96,7 @@ export interface Offer extends Timestamps {
   plant_id: string;
   title: string;
   description?: string;
+  offer_type: 'whole_plant' | 'cutting' | 'seeds';
   profiles?: {
     username: string;
   };

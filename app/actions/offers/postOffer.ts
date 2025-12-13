@@ -17,6 +17,7 @@ export async function postOffer(
     title: formData.get('title'),
     plantId: formData.get('plantId'),
     description: formData.get('description'),
+    offerType: formData.get('offerType'),
   });
 
   if (!validatedFields.success) {
@@ -24,6 +25,7 @@ export async function postOffer(
       title: formData.get('title') as string,
       plantId: formData.get('plantId') as string,
       description: formData.get('description') as string,
+      offerType: formData.get('offerType') as string,
       errors: validatedFields.error.flatten().fieldErrors,
     };
   }
@@ -32,6 +34,7 @@ export async function postOffer(
     title: validatedFields.data.title,
     plant_id: validatedFields.data.plantId,
     description: validatedFields.data.description,
+    offer_type: validatedFields.data.offerType,
     profile_id: user?.id,
   });
 

@@ -58,6 +58,28 @@ export default function OfferForm({
           />
         )}
       </Field>
+
+      <Field>
+        <FieldLabel htmlFor="offerType">Type d'annonce</FieldLabel>
+        <Select name="offerType" defaultValue={state?.offerType}>
+          <SelectTrigger>
+            <SelectValue placeholder="Sélectionnez le type d'offre" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="whole_plant">Plante entière</SelectItem>
+            <SelectItem value="cutting">Bouture</SelectItem>
+            <SelectItem value="seeds">Graines</SelectItem>
+          </SelectContent>
+        </Select>
+        {state?.errors?.offerType && (
+          <FieldError
+            errors={state?.errors?.offerType.map((e) => ({
+              message: e,
+            }))}
+          />
+        )}
+      </Field>
+
       <Field>
         <FieldLabel htmlFor="plantId">Plante</FieldLabel>
         <Select name="plantId" defaultValue={state?.plantId ?? prefillPlantId}>

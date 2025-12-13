@@ -1,9 +1,16 @@
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Offer } from '@/utils/definition';
 import { createClient } from '@/utils/supabase/server';
 import Image from 'next/image';
 import Link from 'next/link';
+
+const offerTypeLabels = {
+  whole_plant: 'Plante entière',
+  cutting: 'Bouture',
+  seeds: 'Graines',
+};
 
 export default async function OfferCard({ offer }: { offer: Offer }) {
   const supabase = await createClient();
@@ -29,7 +36,12 @@ export default async function OfferCard({ offer }: { offer: Offer }) {
         </div>
 
         <div className="flex flex-col justify-between">
-          <p className="font-semibold text-lg">{offer.plants?.name}</p>
+          <div className="flex items-center gap-2 mb-2">
+            <p className="font-semibold text-lg">{offer.plants?.name}</p>
+            <Badge variant="secondary">
+              {offerTypeLabels[offer.offer_type]}
+            </Badge>
+          </div>
           <p>{offer.description}</p>
           <div className="flex gap-2 items-center">
             <Avatar className="cursor-pointer">
