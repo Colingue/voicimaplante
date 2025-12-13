@@ -60,23 +60,53 @@ export type OfferFormState =
       title?: string;
       description?: string;
       offerType?: string;
+      transactionType?: string;
+      price?: string;
       errors?: {
         plantId?: string[];
         description?: string[];
         offerType?: string[];
+        transactionType?: string[];
+        price?: string[];
       };
       message?: string;
     }
   | undefined;
 
-export const OfferFormSchema = z.object({
-  title: z.string().min(1, { error: 'Title is required.' }).trim(),
-  plantId: z.string().min(1, { error: 'Please select a plant.' }).trim(),
-  description: z.string().trim().optional(),
-  offerType: z.enum(['whole_plant', 'cutting', 'seeds'], {
-    errorMap: () => ({ message: 'Please select an offer type.' }),
-  }),
-});
+export const OfferFormSchema = z
+  .object({
+    title: z.string().min(1, { error: 'Title is required.' }).trim(),
+    plantId: z.string().min(1, { error: 'Please select a plant.' }).trim(),
+    description: z.string().trim().optional(),
+    offerType: z.enum(['whole_plant', 'cutting', 'seeds'], {
+      error: () => ({ message: 'Please select an offer type.' }),
+    }),
+    transactionType: z.enum(['sale', 'gift', 'exchange'], {
+      error: () => ({ message: 'Please select a transaction type.' }),
+    }),
+    price: z
+      .string()
+      .nullable()
+      .optional()
+      .transform((val) => (!val || val === '' ? undefined : val)),
+  })
+  .refine(
+    (data) => {
+      if (data.transactionType === 'sale') {
+        return (
+          data.price &&
+          data.price.length > 0 &&
+          !isNaN(Number(data.price)) &&
+          Number(data.price) > 0
+        );
+      }
+      return true;
+    },
+    {
+      message: 'Price is required and must be greater than 0 for sales.',
+      path: ['price'],
+    },
+  );
 
 export interface Timestamps {
   created_at: string;
@@ -97,6 +127,8 @@ export interface Offer extends Timestamps {
   title: string;
   description?: string;
   offer_type: 'whole_plant' | 'cutting' | 'seeds';
+  transaction_type: 'sale' | 'gift' | 'exchange';
+  price?: number;
   profiles?: {
     username: string;
   };

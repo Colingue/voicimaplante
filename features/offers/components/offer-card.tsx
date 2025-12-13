@@ -12,6 +12,12 @@ const offerTypeLabels = {
   seeds: 'Graines',
 };
 
+const transactionTypeLabels = {
+  sale: 'Vente',
+  gift: 'Don',
+  exchange: 'Échange',
+};
+
 export default async function OfferCard({ offer }: { offer: Offer }) {
   const supabase = await createClient();
   const {
@@ -41,6 +47,18 @@ export default async function OfferCard({ offer }: { offer: Offer }) {
             <Badge variant="secondary">
               {offerTypeLabels[offer.offer_type]}
             </Badge>
+          </div>
+          <div className="flex items-center gap-2 mb-2">
+            <Badge
+              variant={
+                offer.transaction_type === 'sale' ? 'default' : 'outline'
+              }
+            >
+              {transactionTypeLabels[offer.transaction_type]}
+            </Badge>
+            {offer.transaction_type === 'sale' && offer.price && (
+              <span className="font-semibold text-lg">{offer.price} €</span>
+            )}
           </div>
           <p>{offer.description}</p>
           <div className="flex gap-2 items-center">

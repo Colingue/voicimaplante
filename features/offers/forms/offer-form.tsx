@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
@@ -27,6 +27,10 @@ export default function OfferForm({
   const router = useRouter();
 
   const [state, action, pending] = useActionState(postOffer, undefined);
+  const [transactionType, setTransactionType] = useState<string>(
+    state?.transactionType || '',
+  );
+
   console.log('state', state);
   useEffect(() => {
     if (state?.message) {
@@ -102,6 +106,53 @@ export default function OfferForm({
           />
         )}
       </Field>
+
+      <Field>
+        <FieldLabel htmlFor="transactionType">Type de transaction</FieldLabel>
+        <Select
+          name="transactionType"
+          defaultValue={state?.transactionType}
+          onValueChange={setTransactionType}
+        >
+          <SelectTrigger>
+            <SelectValue placeholder="Sélectionnez le type de transaction" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="sale">Vente</SelectItem>
+            <SelectItem value="gift">Don</SelectItem>
+            <SelectItem value="exchange">Échange</SelectItem>
+          </SelectContent>
+        </Select>
+        {state?.errors?.transactionType && (
+          <FieldError
+            errors={state?.errors?.transactionType.map((e) => ({
+              message: e,
+            }))}
+          />
+        )}
+      </Field>
+
+      {transactionType === 'sale' && (
+        <Field>
+          <FieldLabel htmlFor="price">Prix (€)</FieldLabel>
+          <Input
+            id="price"
+            type="number"
+            name="price"
+            placeholder="15"
+            step="0.01"
+            min="0"
+            defaultValue={state?.price}
+          />
+          {state?.errors?.price && (
+            <FieldError
+              errors={state?.errors?.price.map((e) => ({
+                message: e,
+              }))}
+            />
+          )}
+        </Field>
+      )}
 
       <Field>
         <FieldLabel htmlFor="description" className="block text-sm font-medium">

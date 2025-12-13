@@ -18,6 +18,8 @@ export async function postOffer(
     plantId: formData.get('plantId'),
     description: formData.get('description'),
     offerType: formData.get('offerType'),
+    transactionType: formData.get('transactionType'),
+    price: formData.get('price'),
   });
 
   if (!validatedFields.success) {
@@ -26,17 +28,37 @@ export async function postOffer(
       plantId: formData.get('plantId') as string,
       description: formData.get('description') as string,
       offerType: formData.get('offerType') as string,
+      transactionType: formData.get('transactionType') as string,
+      price: formData.get('price') as string,
       errors: validatedFields.error.flatten().fieldErrors,
     };
   }
 
-  await supabase.from('offers').insert({
+  const offerData: {
+    title: string;
+    plant_id: string;
+    description?: string;
+    offer_type: string;
+    transaction_type: string;
+    price?: number;
+    profile_id?: string;
+  } = {
     title: validatedFields.data.title,
     plant_id: validatedFields.data.plantId,
     description: validatedFields.data.description,
     offer_type: validatedFields.data.offerType,
+    transaction_type: validatedFields.data.transactionType,
     profile_id: user?.id,
-  });
+  };
+
+  if (
+    validatedFields.data.transactionType === 'sale' &&
+    validatedFields.data.price
+  ) {
+    offerData.price = parseFloat(validatedFields.data.price);
+  }
+
+  await supabase.from('offers').insert(offerData);
 
   return {
     message: 'Votre annonce a bien été créée.',
