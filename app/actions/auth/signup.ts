@@ -6,7 +6,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
 export async function signup(
-  initialState: SignupFormState,
+  _initialState: SignupFormState,
   formData: FormData,
 ) {
   const supabase = await createClient();
@@ -35,7 +35,7 @@ export async function signup(
     name: validatedFields.data.name,
   };
 
-  const { error, data: dataSupabase } = await supabase.auth.signUp({
+  const { error } = await supabase.auth.signUp({
     email: data.email,
     password: data.password,
     options: {
@@ -45,12 +45,10 @@ export async function signup(
     },
   });
 
-  console.log('Signup Error:', error, dataSupabase);
-
   if (error) {
     return { message: 'An error occurred while creating your account' };
   }
 
   revalidatePath('/', 'layout');
-  redirect('/mail-confirmation');
+  redirect('/onboarding');
 }

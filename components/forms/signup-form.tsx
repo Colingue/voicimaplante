@@ -20,7 +20,7 @@ export function SignupForm({
   ...props
 }: React.ComponentProps<'form'>) {
   const [state, action, pending] = useActionState(signup, undefined);
-  console.log('Form State:', state);
+
   return (
     <form
       action={action}
