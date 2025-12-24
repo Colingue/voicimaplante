@@ -30,7 +30,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Header />
-        <main className="h-[calc(100vh-4rem)] mx-auto mt-12 container">
+        <main className="h-[calc(100vh-4rem)] mx-auto container">
           {children}
         </main>
         <Toaster />
