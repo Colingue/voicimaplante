@@ -17,7 +17,7 @@ export default async function Header() {
           <div className="bg-green-600 text-primary-foreground flex size-6 items-center justify-center rounded-md">
             <GalleryVerticalEnd className="size-4" />
           </div>
-          Voicimaplante.
+          Voicimaplante
         </Link>
         <div className="flex gap-4 items-center">
           {user ? (
