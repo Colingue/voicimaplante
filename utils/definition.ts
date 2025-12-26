@@ -31,7 +31,6 @@ export type SignupFormState =
       errors?: {
         email?: string[];
         password?: string[];
-        city?: string[];
       };
       message?: string;
     }
